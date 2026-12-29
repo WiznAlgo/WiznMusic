@@ -30,6 +30,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Fix schema folders
+        run: |
+          rm -rf app/schemas/com.wiznmusic.nanas.*
+          mv com.wiznmusic.app.db.InternalDatabase com.wiznmusic.app.data.local.AppDatabase app/schemas/
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
